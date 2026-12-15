@@ -1,0 +1,8 @@
+{
+    "Naive": "7c2dcdd4fa884aefb2ea5c238bae7a74",
+    "Seasonal_Naive": "e91f977ff4984619a45d26cde8cda80c",
+    "Holt_Winters": "4918978a87ca47c0aab881b4b89df442",
+    "Ridge": "f1d78ca3226e4e4a8702b11835798a84",
+    "Random_Forest": "fc85b027e5d84e7496940687c9f005ce",
+    "XGBoost": "6d5025aad69041febc1467b307586745"
+}
