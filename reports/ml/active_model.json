@@ -75,5 +75,7 @@
             "mape_improvement",
             "rmse_not_degraded"
         ]
-    }
+    },
+    "config_sha256": "1e8ea210b55c8ff4476ef48aae389bca8dd8724a5912ad4b17edd20847e9415a",
+    "config_fingerprint_initialized_at": "2026-12-15T22:58:41.057638+00:00"
 }

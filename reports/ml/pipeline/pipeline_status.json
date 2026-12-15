@@ -1,0 +1,76 @@
+{
+    "project": "MarocConnect",
+    "status": "COMPLETED",
+    "updated_at": "2026-12-15T23:15:26.314255+00:00",
+    "pipeline_run_id": "f23cd19e-f10e-4dad-8913-b81473a06cd9",
+    "decision": "KEEP_CHAMPION",
+    "dataset_changed": false,
+    "config_changed": false,
+    "champion": {
+        "family": "Ridge",
+        "configuration": "Ridge_Optimized",
+        "registered_name": "MarocConnect_Ridge",
+        "version": "1",
+        "alias": "champion",
+        "model_uri": "models:/MarocConnect_Ridge@champion",
+        "version_uri": "models:/MarocConnect_Ridge/1",
+        "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+        "validation_metrics": {
+            "MAE": 920384.719388743,
+            "RMSE": 1173976.7594953636,
+            "MAPE": 4.184228164664705,
+            "R2": 0.9823304242968129
+        }
+    },
+    "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+    "validation_run_ids": {
+        "Naive": "e65bf760651e47bf8a7c8c8970d02fe6",
+        "Seasonal_Naive": "2c805deeb5e34ed3be8c2431c3031ffe",
+        "Holt_Winters": "0bb619f171d544149f5fc8466032e73f",
+        "Ridge": "0a35082f834c4076ad93aff61a7fbf58",
+        "Random_Forest": "a3c93d3534eb4d188630feed2276069b",
+        "XGBoost": "d993cfeee44845569c181ffe98da7ee1"
+    },
+    "promotion_decision": {
+        "approved": false,
+        "decision": "KEEP_CHAMPION",
+        "champion_mape": 4.184228164664705,
+        "challenger_mape": 4.184228164664705,
+        "relative_improvement_pct": 0.0,
+        "checks": {
+            "mape_improvement": false,
+            "rmse_not_degraded": true,
+            "common_validation": true,
+            "valid_predictions": true,
+            "registry_available": true,
+            "traceability_valid": true
+        },
+        "failed_checks": [
+            "mape_improvement"
+        ],
+        "stage": "performance_screening",
+        "operational_checks_performed": false
+    },
+    "forecasts": [
+        {
+            "period": "2026Q4",
+            "horizon": 1,
+            "prediction": 44218852.78776915
+        },
+        {
+            "period": "2027Q1",
+            "horizon": 2,
+            "prediction": 44385777.3359427
+        },
+        {
+            "period": "2027Q2",
+            "horizon": 3,
+            "prediction": 45287158.09935723
+        },
+        {
+            "period": "2027Q3",
+            "horizon": 4,
+            "prediction": 46989442.18437174
+        }
+    ]
+}

@@ -13,3 +13,17 @@ __pycache__/
 __pycache__/
 .pytest_cache/
 .venv/
+
+# MLflow local artifacts
+/notebooks/mlruns/
+/mlruns/
+/mlflow/
+
+# Exported delivery artifacts
+/delivery/models/
+/delivery/reports/
+/delivery/*.zip
+
+# Python caches
+__pycache__/
+*.pyc

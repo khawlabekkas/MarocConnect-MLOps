@@ -1,0 +1,5 @@
+horizon,model,version,run_id,predictions,status
+1,Ridge,1,55207a8c8a9041379b19d495651db91c,1,VALIDÉ
+2,Ridge,1,55207a8c8a9041379b19d495651db91c,2,VALIDÉ
+3,Ridge,1,55207a8c8a9041379b19d495651db91c,3,VALIDÉ
+4,Ridge,1,55207a8c8a9041379b19d495651db91c,4,VALIDÉ

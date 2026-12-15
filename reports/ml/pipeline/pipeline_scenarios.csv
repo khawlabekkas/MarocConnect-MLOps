@@ -1,0 +1,3 @@
+Scénario,Statut,Décision,Champion,Version,Pipeline Run ID
+Sans modification,COMPLETED,SKIP_RETRAINING,Ridge,1,64a09831-2737-4f79-8c48-14e0765c53fb
+Réentraînement forcé,COMPLETED,KEEP_CHAMPION,Ridge,1,f23cd19e-f10e-4dad-8913-b81473a06cd9

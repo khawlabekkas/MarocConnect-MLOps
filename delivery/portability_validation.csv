@@ -1,0 +1,7 @@
+family,version,predictions,max_difference,status
+Ridge,1,4,0.0,VALIDÉ
+Naive,1,4,0.0,VALIDÉ
+Seasonal_Naive,1,4,0.0,VALIDÉ
+Holt_Winters,1,4,0.0,VALIDÉ
+Random_Forest,1,4,0.0,VALIDÉ
+XGBoost,1,4,0.0,VALIDÉ

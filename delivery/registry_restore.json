@@ -1,0 +1,141 @@
+{
+    "project": "MarocConnect",
+    "experiment": "MarocConnect_Forecasting",
+    "dataset_sha256": "78e1bb7398c9e2ec1a889ee7ca44e3bd67c5e230aa725cae2a0c5662320d3481",
+    "config_sha256": "1e8ea210b55c8ff4476ef48aae389bca8dd8724a5912ad4b17edd20847e9415a",
+    "training_end": "2026Q3",
+    "champion_family": "Ridge",
+    "challenger_family": "Holt_Winters",
+    "promotion_policy": {
+        "selection_metric": "MAPE",
+        "min_relative_improvement_pct": 5.0,
+        "require_rmse_improvement": true,
+        "require_common_validation": true,
+        "require_valid_predictions": true,
+        "require_registry": true,
+        "require_traceability": true,
+        "test_used_for_selection": false
+    },
+    "models": [
+        {
+            "family": "Ridge",
+            "registered_name": "MarocConnect_Ridge",
+            "version": "1",
+            "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+            "relative_path": "models/Ridge",
+            "configuration": "Ridge_Optimized",
+            "validation_metrics": {
+                "MAE": 920384.719388743,
+                "RMSE": 1173976.7594953636,
+                "MAPE": 4.184228164664705,
+                "R2": 0.9823304242968129
+            },
+            "test_metrics": {
+                "MAE": 1405786.6239561657,
+                "RMSE": 1568876.210821208,
+                "MAPE": 3.3917840534132417,
+                "R2": -0.663150334849455
+            }
+        },
+        {
+            "family": "Naive",
+            "registered_name": "MarocConnect_Naive",
+            "version": "1",
+            "run_id": "dc249a065551493781834ca173cb18fc",
+            "relative_path": "models/Naive",
+            "configuration": "Naive",
+            "validation_metrics": {
+                "MAE": 2175981.28,
+                "RMSE": 2569331.2422121093,
+                "MAPE": 9.768885290874579,
+                "R2": 0.9153655224733722
+            },
+            "test_metrics": {
+                "MAE": 1489550.0,
+                "RMSE": 1731876.0203894505,
+                "MAPE": 3.552868503084043,
+                "R2": -1.0266919853394443
+            }
+        },
+        {
+            "family": "Seasonal_Naive",
+            "registered_name": "MarocConnect_Seasonal_Naive",
+            "version": "1",
+            "run_id": "746be942d2bc4954acbab03fb5e8ddab",
+            "relative_path": "models/Seasonal_Naive",
+            "configuration": "Seasonal_Naive",
+            "validation_metrics": {
+                "MAE": 3430975.09,
+                "RMSE": 3609650.6776076616,
+                "MAPE": 15.894318993685264,
+                "R2": 0.8329534646703108
+            },
+            "test_metrics": {
+                "MAE": 1378759.25,
+                "RMSE": 1427377.0742909003,
+                "MAPE": 3.3192466046674016,
+                "R2": -0.3766755084443787
+            }
+        },
+        {
+            "family": "Holt_Winters",
+            "registered_name": "MarocConnect_Holt_Winters",
+            "version": "1",
+            "run_id": "a5b633e6a14444e1a9ee74e74b26c6d5",
+            "relative_path": "models/Holt_Winters",
+            "configuration": "Holt_Winters_Optimized",
+            "validation_metrics": {
+                "MAE": 1022232.8458023631,
+                "RMSE": 1342065.0775638449,
+                "MAPE": 4.684494773623895,
+                "R2": 0.9769083868607227
+            },
+            "test_metrics": {
+                "MAE": 845874.2752338514,
+                "RMSE": 946308.061754505,
+                "MAPE": 2.0300822433726133,
+                "R2": 0.39491103620637646
+            }
+        },
+        {
+            "family": "Random_Forest",
+            "registered_name": "MarocConnect_Random_Forest",
+            "version": "1",
+            "run_id": "4eaad9a874464a04a6f86f8fd540587c",
+            "relative_path": "models/Random_Forest",
+            "configuration": "Random_Forest_Optimized",
+            "validation_metrics": {
+                "MAE": 1603651.3784826768,
+                "RMSE": 2157229.9686434916,
+                "MAPE": 7.090618079183747,
+                "R2": 0.9403376972109376
+            },
+            "test_metrics": {
+                "MAE": 1510146.90620674,
+                "RMSE": 1825003.915183687,
+                "MAPE": 3.5935875100210812,
+                "R2": -1.2505141765970271
+            }
+        },
+        {
+            "family": "XGBoost",
+            "registered_name": "MarocConnect_XGBoost",
+            "version": "1",
+            "run_id": "f2dacc324f0a495ead026f6e03545d9f",
+            "relative_path": "models/XGBoost",
+            "configuration": "XGBoost_Optimized",
+            "validation_metrics": {
+                "MAE": 1202753.1713768896,
+                "RMSE": 1637857.9160566228,
+                "MAPE": 5.520538482134107,
+                "R2": 0.9656078306936446
+            },
+            "test_metrics": {
+                "MAE": 987461.1476971924,
+                "RMSE": 1230067.3367539977,
+                "MAPE": 2.3557770028667777,
+                "R2": -0.022379010498728258
+            }
+        }
+    ]
+}

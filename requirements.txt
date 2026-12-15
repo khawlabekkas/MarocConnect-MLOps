@@ -18,4 +18,4 @@ flaml[automl]==2.8.0
 PyYAML
 shap==0.54.1
 lime==0.2.0.1
-prefect==3.9.8
+prefect==3.9.8prefect==3.9.8
