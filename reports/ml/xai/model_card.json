@@ -1,0 +1,109 @@
+{
+    "model_details": {
+        "project": "MarocConnect",
+        "name": "Ridge_Optimized",
+        "registered_name": "MarocConnect_Ridge",
+        "version": "1",
+        "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+        "model_uri": "models:/MarocConnect_Ridge/1",
+        "status": "Champion candidat",
+        "algorithm": "Ridge Regression",
+        "preprocessing": "StandardScaler",
+        "alpha": 3.75742476019839
+    },
+    "data": {
+        "source": "ANRT - Parc de l'Internet",
+        "portal": "data.gov.ma",
+        "frequency": "Trimestrielle",
+        "target": "total_internet",
+        "unit": "Nombre d'abonnements",
+        "training_start": "2006Q1",
+        "training_end": "2026Q3",
+        "observations": 83,
+        "supervised_observations": 78,
+        "dataset_sha256": "78e1bb7398c9e2ec1a889ee7ca44e3bd67c5e230aa725cae2a0c5662320d3481",
+        "features": [
+            "time_idx",
+            "year",
+            "quarter",
+            "quarter_sin",
+            "quarter_cos",
+            "lag_1",
+            "lag_2",
+            "lag_4",
+            "rolling_mean_2",
+            "rolling_mean_4",
+            "growth_qoq",
+            "growth_yoy"
+        ]
+    },
+    "evaluation": {
+        "method": "Rolling-origin temporal validation",
+        "selection_metric": "MAPE",
+        "selection_dataset": "Validation",
+        "test_used_for_selection": false,
+        "test_start": "2024Q4",
+        "test_end": "2026Q3",
+        "validation": {
+            "MAE": 920384.719388743,
+            "RMSE": 1173976.7594953636,
+            "MAPE": 4.184228164664705,
+            "R2": 0.9823304242968129
+        },
+        "test": {
+            "MAE": 1405786.6239561657,
+            "RMSE": 1568876.210821208,
+            "MAPE": 3.3917840534132417,
+            "R2": -0.663150334849455
+        },
+        "scope": "Backtesting historique avant réentraînement final sur les 83 observations."
+    },
+    "explainability": {
+        "model": "Ridge",
+        "model_version": "1",
+        "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+        "period": "2026Q4",
+        "horizon": 1,
+        "prediction": 44218852.78776915,
+        "shap_base_value": 18696062.794871796,
+        "shap_additivity_validated": true,
+        "lime_local_prediction": 44157458.08207516,
+        "lime_local_r2": 0.9999922545833344,
+        "lime_absolute_error": 61394.70569398999,
+        "spearman_correlation": 0.9440559440559443,
+        "top5_agreement_pct": 100.0,
+        "common_top5_features": [
+            "lag_1",
+            "lag_2",
+            "lag_4",
+            "rolling_mean_2",
+            "rolling_mean_4"
+        ]
+    },
+    "intended_use": [
+        "Prévision du parc Internet au Maroc",
+        "Aide à la décision",
+        "Analyse des tendances trimestrielles",
+        "Prévisions sur 1 à 4 trimestres"
+    ],
+    "limitations": [
+        "Nombre limité d'observations historiques",
+        "Risque de rupture structurelle du marché",
+        "Absence de variables économiques externes",
+        "Propagation des erreurs en prévision récursive",
+        "Corrélation entre les variables temporelles",
+        "R2 négatif sur le test final",
+        "Absence d'intervalles de prévision",
+        "Explications locales limitées au trimestre 2026Q4",
+        "Les abonnements ne représentent pas des personnes uniques"
+    ],
+    "governance": {
+        "tracking": "MLflow",
+        "registry": "MLflow Model Registry",
+        "data_versioning": "DVC",
+        "optimization": "FLAML",
+        "promotion": "Champion-Challenger",
+        "automation": "Prefect - à implémenter",
+        "retraining": "Après validation de nouvelles données"
+    }
+}
