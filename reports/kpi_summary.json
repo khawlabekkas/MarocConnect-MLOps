@@ -1,0 +1,27 @@
+{
+  "last_period": "2026Q3",
+  "total_internet": 44306000,
+  "qoq_growth_pct": 5.48,
+  "yoy_growth_pct": 2.07,
+  "cagr_total_pct": 27.27,
+  "cagr_5y_pct": 5.52,
+  "penetration_rate_pct": 118.93,
+  "leader_operator": "inwi",
+  "operator_shares_pct": {
+    "Maroc Telecom": 30.56,
+    "Orange": 27.77,
+    "inwi": 41.67
+  },
+  "technology_shares_pct": {
+    "Mobile": 93.18,
+    "ADSL": 2.94,
+    "FTTH": 3.71,
+    "Liaisons louées": 0.01,
+    "Autres offres": 0.16
+  },
+  "hhi_operators": 3441.5,
+  "ftth_subscribers": 1645726,
+  "ftth_yoy_growth_pct": 27.19,
+  "first_period": "2006Q1",
+  "n_quarters": 83
+}

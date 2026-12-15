@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+    - path: data/raw/parc_internet.xlsx
+      hash: md5
+      md5: 749cbcc8d966145686e95d819a91d615
+      size: 21949
+    - path: src/data/clean.py
+      hash: md5
+      md5: 8e8ebe509209ebd68ae4c3e795a338f7
+      size: 4515
+    - path: src/data/ingest.py
+      hash: md5
+      md5: 2d41d825adcea7b21c7d0280dbb7ca65
+      size: 3961
+    - path: src/data/prepare.py
+      hash: md5
+      md5: b8c15563266dfbc0f87dca214481e4e7
+      size: 1105
+    - path: src/data/validate.py
+      hash: md5
+      md5: 40f4daa4d3e81251acc05dea6c949a4f
+      size: 4573
+    outs:
+    - path: data/processed/internet_clean.csv
+      hash: md5
+      md5: 8bc4ac4c5c07dbe906e95d588d4d7170
+      size: 12583
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 4e1699232fc8dc092496cc3348da08f0
+      size: 1712
+  kpi:
+    cmd: python -m src.data.market
+    deps:
+    - path: data/processed/internet_clean.csv
+      hash: md5
+      md5: 8bc4ac4c5c07dbe906e95d588d4d7170
+      size: 12583
+    - path: src/data/kpi.py
+      hash: md5
+      md5: b83d19ecfe5130ab0ec420ec69b24f0e
+      size: 4725
+    - path: src/data/market.py
+      hash: md5
+      md5: fafe869d5b3d8ebfd0ad419f6ea0af9d
+      size: 1048
+    outs:
+    - path: data/processed/market_kpis.csv
+      hash: md5
+      md5: dc82a204dd5f0ae85c94664d6cb428fc
+      size: 11404
+    - path: reports/kpi_summary.json
+      hash: md5
+      md5: 74d6a08c416442b31e244604bffe29fc
+      size: 608

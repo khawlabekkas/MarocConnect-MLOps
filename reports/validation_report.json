@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "schema_colonnes_requises",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "periodes_sans_doublon",
+      "passed": true,
+      "detail": "0 doublon(s)"
+    },
+    {
+      "name": "ordre_chronologique",
+      "passed": true,
+      "detail": "trié"
+    },
+    {
+      "name": "trimestres_continus",
+      "passed": true,
+      "detail": "83 trimestres 2006Q1→2026Q3"
+    },
+    {
+      "name": "debut_serie_2006Q1",
+      "passed": true,
+      "detail": "début : 2006Q1"
+    },
+    {
+      "name": "cible_sans_manquant",
+      "passed": true,
+      "detail": "0 NaN dans total_internet"
+    },
+    {
+      "name": "valeurs_non_negatives",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "coherence : adsl_total = somme opérateurs",
+      "passed": true,
+      "detail": "écart max 1,000 abonnements (tolérance 6,000)"
+    },
+    {
+      "name": "coherence : mobile_total = somme opérateurs",
+      "passed": true,
+      "detail": "écart max 1,000 abonnements (tolérance 6,000)"
+    },
+    {
+      "name": "coherence : total_internet = somme opérateurs",
+      "passed": true,
+      "detail": "écart max 1,000 abonnements (tolérance 6,000)"
+    },
+    {
+      "name": "coherence : total_internet = somme technologies",
+      "passed": true,
+      "detail": "écart max 5,173 abonnements (tolérance 6,000)"
+    },
+    {
+      "name": "coherence : mobile_total = data_only + voix_data",
+      "passed": true,
+      "detail": "écart max 1,000 abonnements (tolérance 6,000)"
+    },
+    {
+      "name": "penetration_plausible",
+      "passed": true,
+      "detail": "min 5.92 %, max 118.93 %"
+    }
+  ]
+}

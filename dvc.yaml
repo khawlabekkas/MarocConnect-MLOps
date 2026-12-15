@@ -1,0 +1,26 @@
+stages:
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+      - data/raw/parc_internet.xlsx
+      - src/data/ingest.py
+      - src/data/clean.py
+      - src/data/validate.py
+      - src/data/prepare.py
+    outs:
+      - data/processed/internet_clean.csv
+    metrics:
+      - reports/validation_report.json:
+          cache: false
+
+  kpi:
+    cmd: python -m src.data.market
+    deps:
+      - data/processed/internet_clean.csv
+      - src/data/kpi.py
+      - src/data/market.py
+    outs:
+      - data/processed/market_kpis.csv
+    metrics:
+      - reports/kpi_summary.json:
+          cache: false
