@@ -1,0 +1,7 @@
+model,same_periods,same_predictions,max_difference
+Naive,True,True,0.0
+Seasonal_Naive,True,True,0.0
+Holt_Winters,True,True,0.0
+Ridge,True,True,0.0
+Random_Forest,True,True,0.0
+XGBoost,True,True,0.0
