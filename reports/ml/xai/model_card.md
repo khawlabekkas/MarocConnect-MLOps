@@ -5,7 +5,7 @@
 
 - **Modèle :** Ridge Regression
 - **Version :** 1
-- **Statut :** Champion candidat
+- **Statut :** Champion actif
 - **Alpha :** 3.7574
 - **Source :** ANRT / data.gov.ma
 - **Observations :** 83

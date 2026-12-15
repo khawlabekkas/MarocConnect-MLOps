@@ -1,0 +1,10 @@
+{
+    "selection_metric": "MAPE",
+    "min_relative_improvement_pct": 5.0,
+    "require_rmse_improvement": true,
+    "require_common_validation": true,
+    "require_valid_predictions": true,
+    "require_registry": true,
+    "require_traceability": true,
+    "test_used_for_selection": false
+}

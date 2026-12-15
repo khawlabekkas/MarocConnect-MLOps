@@ -1,0 +1,19 @@
+{
+    "approved": false,
+    "decision": "KEEP_CHAMPION",
+    "champion_mape": 4.184228164664705,
+    "challenger_mape": 4.684494773623895,
+    "relative_improvement_pct": -11.956006921034563,
+    "checks": {
+        "mape_improvement": false,
+        "rmse_not_degraded": false,
+        "common_validation": true,
+        "valid_predictions": true,
+        "registry_available": true,
+        "traceability_valid": true
+    },
+    "failed_checks": [
+        "mape_improvement",
+        "rmse_not_degraded"
+    ]
+}

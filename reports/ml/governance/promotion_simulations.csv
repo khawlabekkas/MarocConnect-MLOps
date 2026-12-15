@@ -1,0 +1,5 @@
+scenario,type,champion_mape,challenger_mape,improvement_pct,approved,decision,failed_checks
+Ridge vs Holt-Winters,Réel,4.184228164664705,4.684494773623895,-11.956006921034563,False,KEEP_CHAMPION,"mape_improvement, rmse_not_degraded"
+Challenger performant,Simulation,4.184228164664705,3.5,16.352553869861307,True,PROMOTE_CHALLENGER,
+Amélioration insuffisante,Simulation,4.184228164664705,4.1,2.012991676123256,False,KEEP_CHAMPION,mape_improvement
+Traçabilité invalide,Simulation,4.184228164664705,3.5,16.352553869861307,False,KEEP_CHAMPION,traceability_valid

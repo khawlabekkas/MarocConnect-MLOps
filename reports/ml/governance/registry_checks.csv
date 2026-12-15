@@ -1,0 +1,7 @@
+family,configuration,registered_name,version,run_id,model_uri,registry_available,traceability_valid,valid_predictions,eligible
+Ridge,Ridge_Optimized,MarocConnect_Ridge,1,bb15260a8e1149dbba1b5aeabc35b773,models:/MarocConnect_Ridge/1,True,True,True,True
+Naive,Naive,MarocConnect_Naive,1,dc249a065551493781834ca173cb18fc,models:/MarocConnect_Naive/1,True,True,True,True
+Seasonal_Naive,Seasonal_Naive,MarocConnect_Seasonal_Naive,1,746be942d2bc4954acbab03fb5e8ddab,models:/MarocConnect_Seasonal_Naive/1,True,True,True,True
+Holt_Winters,Holt_Winters_Optimized,MarocConnect_Holt_Winters,1,a5b633e6a14444e1a9ee74e74b26c6d5,models:/MarocConnect_Holt_Winters/1,True,True,True,True
+Random_Forest,Random_Forest_Optimized,MarocConnect_Random_Forest,1,4eaad9a874464a04a6f86f8fd540587c,models:/MarocConnect_Random_Forest/1,True,True,True,True
+XGBoost,XGBoost_Optimized,MarocConnect_XGBoost,1,f2dacc324f0a495ead026f6e03545d9f,models:/MarocConnect_XGBoost/1,True,True,True,True

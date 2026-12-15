@@ -6,10 +6,12 @@
         "version": "1",
         "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
         "model_uri": "models:/MarocConnect_Ridge/1",
-        "status": "Champion candidat",
+        "status": "Champion actif",
         "algorithm": "Ridge Regression",
         "preprocessing": "StandardScaler",
-        "alpha": 3.75742476019839
+        "alpha": 3.75742476019839,
+        "alias": "champion",
+        "alias_uri": "models:/MarocConnect_Ridge@champion"
     },
     "data": {
         "source": "ANRT - Parc de l'Internet",
@@ -104,6 +106,19 @@
         "optimization": "FLAML",
         "promotion": "Champion-Challenger",
         "automation": "Prefect - à implémenter",
-        "retraining": "Après validation de nouvelles données"
+        "retraining": "Après validation de nouvelles données",
+        "promotion_status": "ACTIVE",
+        "promotion_policy": {
+            "selection_metric": "MAPE",
+            "min_relative_improvement_pct": 5.0,
+            "require_rmse_improvement": true,
+            "require_common_validation": true,
+            "require_valid_predictions": true,
+            "require_registry": true,
+            "require_traceability": true,
+            "test_used_for_selection": false
+        },
+        "latest_decision": "KEEP_CHAMPION",
+        "main_challenger": "Holt_Winters"
     }
 }

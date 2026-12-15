@@ -1,0 +1,79 @@
+{
+    "project": "MarocConnect",
+    "status": "ACTIVE",
+    "updated_at": "2026-12-15T22:29:43.777702+00:00",
+    "champion": {
+        "family": "Ridge",
+        "configuration": "Ridge_Optimized",
+        "registered_name": "MarocConnect_Ridge",
+        "version": "1",
+        "alias": "champion",
+        "model_uri": "models:/MarocConnect_Ridge@champion",
+        "version_uri": "models:/MarocConnect_Ridge/1",
+        "run_id": "bb15260a8e1149dbba1b5aeabc35b773",
+        "validation_metrics": {
+            "MAE": 920384.719388743,
+            "RMSE": 1173976.7594953636,
+            "MAPE": 4.184228164664705,
+            "R2": 0.9823304242968129
+        }
+    },
+    "challenger": {
+        "family": "Holt_Winters",
+        "configuration": "Holt_Winters_Optimized",
+        "registered_name": "MarocConnect_Holt_Winters",
+        "version": "1",
+        "alias": "challenger",
+        "model_uri": "models:/MarocConnect_Holt_Winters@challenger",
+        "run_id": "a5b633e6a14444e1a9ee74e74b26c6d5",
+        "validation_metrics": {
+            "MAE": 1022232.8458023631,
+            "RMSE": 1342065.0775638449,
+            "MAPE": 4.684494773623895,
+            "R2": 0.9769083868607227
+        }
+    },
+    "dataset_sha256": "78e1bb7398c9e2ec1a889ee7ca44e3bd67c5e230aa725cae2a0c5662320d3481",
+    "training_end": "2026Q3",
+    "forecast_horizons": [
+        1,
+        2,
+        3,
+        4
+    ],
+    "selection": {
+        "metric": "MAPE",
+        "dataset": "validation",
+        "common_validation": true,
+        "test_used_for_selection": false
+    },
+    "promotion_policy": {
+        "selection_metric": "MAPE",
+        "min_relative_improvement_pct": 5.0,
+        "require_rmse_improvement": true,
+        "require_common_validation": true,
+        "require_valid_predictions": true,
+        "require_registry": true,
+        "require_traceability": true,
+        "test_used_for_selection": false
+    },
+    "latest_decision": {
+        "approved": false,
+        "decision": "KEEP_CHAMPION",
+        "champion_mape": 4.184228164664705,
+        "challenger_mape": 4.684494773623895,
+        "relative_improvement_pct": -11.956006921034563,
+        "checks": {
+            "mape_improvement": false,
+            "rmse_not_degraded": false,
+            "common_validation": true,
+            "valid_predictions": true,
+            "registry_available": true,
+            "traceability_valid": true
+        },
+        "failed_checks": [
+            "mape_improvement",
+            "rmse_not_degraded"
+        ]
+    }
+}
