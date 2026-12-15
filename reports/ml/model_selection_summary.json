@@ -1,0 +1,11 @@
+{
+    "selection_metric": "MAPE",
+    "selection_dataset": "validation",
+    "champion_candidate": "Ridge_Optimized",
+    "champion_validation_mape": 4.184228164664705,
+    "best_test_model": "Holt_Winters_Optimized",
+    "best_test_mape": 2.0300822433726133,
+    "test_used_for_selection": false,
+    "dataset_sha256": "78e1bb7398c9e2ec1a889ee7ca44e3bd67c5e230aa725cae2a0c5662320d3481",
+    "status": "pending_registry"
+}
