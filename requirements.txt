@@ -5,3 +5,14 @@ matplotlib>=3.8
 jupyter
 dvc>=3.0
 pytest>=8.0
+
+# Machine Learning
+scikit-learn
+statsmodels
+xgboost
+seaborn
+
+# MLOps et optimisation
+mlflow
+flaml[automl]==2.8.0
+PyYAML

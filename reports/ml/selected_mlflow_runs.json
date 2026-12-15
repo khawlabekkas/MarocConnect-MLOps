@@ -1,0 +1,8 @@
+{
+    "Holt_Winters_Optimized": "7f396f289c88425fbe3a6ac5e5a199a5",
+    "Ridge_Optimized": "8a3b01f72dd949be9f31b98465697232",
+    "Random_Forest_Optimized": "a79ed8ea94b04e5bb84d8fb8976f3b1b",
+    "XGBoost_Optimized": "a8c5d7bf7fa04a5d842f15b5cea027a3",
+    "Naive": "7c2dcdd4fa884aefb2ea5c238bae7a74",
+    "Seasonal_Naive": "e91f977ff4984619a45d26cde8cda80c"
+}
