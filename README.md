@@ -89,3 +89,8 @@ y = df.set_index("period")["total_internet"]   # cible, en abonnements
 | Leader | inwi (41,7 %), devant Maroc Telecom (30,6 %) et Orange (27,8 %) |
 | Mobile | 93,2 % du parc |
 | FTTH | 1,65 million d'abonnés (+27 % sur un an), au-dessus de l'ADSL depuis 2026Q1 |
+
+## Membre 3 : API, monitoring et déploiement
+
+Démarrage complet : `docker compose up --build`. L'interface est sur http://localhost:8080 et Swagger sur http://localhost:8000/docs.
+Détails (routes, serving, retour arrière, monitoring) : [backend/README.md](backend/README.md).

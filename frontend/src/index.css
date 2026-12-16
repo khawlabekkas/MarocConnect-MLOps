@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d6e4f5;
+  --color-brand-500: #2b5ea7;
+  --color-brand-600: #22518f;
+  --color-brand-700: #1b3f70;
+  --color-ink: #11233f;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

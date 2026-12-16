@@ -1,0 +1,66 @@
+# MarocConnect — démarrage complet : docker compose up --build
+#   Interface : http://localhost:8080   API/Swagger : http://localhost:8000/docs
+#   Prefect UI : http://localhost:4200
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-marocconnect}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-marocconnect}
+      POSTGRES_DB: ${POSTGRES_DB:-marocconnect}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  prefect:
+    image: prefecthq/prefect:3-latest
+    command: prefect server start --host 0.0.0.0
+    environment:
+      PREFECT_UI_API_URL: http://localhost:4200/api
+    volumes:
+      - prefect-data:/root/.prefect
+    ports:
+      - "4200:4200"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-marocconnect}:${POSTGRES_PASSWORD:-marocconnect}@postgres:5432/${POSTGRES_DB:-marocconnect}
+      PREFECT_API_URL: http://prefect:4200/api
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+    volumes:
+      # Données DVC, registre MLflow et rapports partagés avec M1/M2 (persistants côté hôte).
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./mlflow:/app/mlflow
+      - ./delivery/models:/app/delivery/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      prefect:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  prefect-data:

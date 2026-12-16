@@ -1,0 +1,13 @@
+.git
+.venv
+.dvc/cache
+.dvc/tmp
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+notebooks
+mlruns
+mlflow
+frontend
+backend/*.db
+.env
