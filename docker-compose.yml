@@ -1,6 +1,6 @@
 # MarocConnect — démarrage complet : docker compose up --build
 #   Interface : http://localhost:8080   API/Swagger : http://localhost:8000/docs
-#   Prefect UI : http://localhost:4200
+#   Prefect UI : http://localhost:4200   MLflow UI : http://localhost:5000
 services:
   postgres:
     image: postgres:16-alpine
@@ -28,7 +28,30 @@ services:
     ports:
       - "4200:4200"
 
+  # Serveur MLflow (tracking + Model Registry). Réutilise l'image de l'API, qui contient mlflow.
+  # Le registre restauré par M2 (delivery/README.md §6) est stocké dans ./mlflow sur l'hôte.
+  mlflow:
+    image: marocconnect-backend:latest
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////app/mlflow/mlflow.db
+      --artifacts-destination /app/mlflow/artifacts
+      --serve-artifacts
+    volumes:
+      - ./mlflow:/app/mlflow
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "5000:5000"
+
   backend:
+    image: marocconnect-backend:latest
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -38,6 +61,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-marocconnect}:${POSTGRES_PASSWORD:-marocconnect}@postgres:5432/${POSTGRES_DB:-marocconnect}
       PREFECT_API_URL: http://prefect:4200/api
+      MLFLOW_TRACKING_URI: http://mlflow:5000
       CORS_ORIGINS: http://localhost:8080,http://localhost:5173
     volumes:
       # Données DVC, registre MLflow et rapports partagés avec M1/M2 (persistants côté hôte).
@@ -50,6 +74,8 @@ services:
         condition: service_healthy
       prefect:
         condition: service_started
+      mlflow:
+        condition: service_healthy
     ports:
       - "8000:8000"
 

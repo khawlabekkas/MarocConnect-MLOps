@@ -1,0 +1,91 @@
+# API FastAPI : 2 réplicas, sondes de santé sur /api/health, mise à l'échelle automatique (HPA).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: marocconnect
+data:
+  SERVING_MODE: auto
+  CORS_ORIGINS: http://localhost:8080
+  ALERT_WARNING_APE: "5"
+  ALERT_CRITICAL_APE: "10"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: marocconnect
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      initContainers:
+        # Attend que PostgreSQL accepte les connexions avant de lancer les migrations Alembic.
+        - name: wait-postgres
+          image: postgres:16-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -p 5432; do echo 'attente postgres'; sleep 2; done"]
+      containers:
+        - name: backend
+          image: marocconnect-backend:latest
+          imagePullPolicy: IfNotPresent    # image chargée dans kind avec `kind load docker-image`
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: backend-config }
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: postgres-secret, key: DATABASE_URL }
+          startupProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 24          # jusqu'à 2 min pour démarrer (migrations, imports ML)
+          readinessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 200m, memory: 512Mi }
+            limits: { cpu: "1", memory: 1536Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend               # nom utilisé par le proxy Nginx du frontend (http://backend:8000)
+  namespace: marocconnect
+spec:
+  type: NodePort
+  selector: { app: backend }
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30800
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend
+  namespace: marocconnect
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: backend
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

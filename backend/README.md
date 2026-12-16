@@ -17,6 +17,7 @@ docker compose up --build
 | Interface React | http://localhost:8080 |
 | API + Swagger | http://localhost:8000/docs |
 | Prefect UI | http://localhost:4200 |
+| MLflow UI (registre) | http://localhost:5000 |
 | PostgreSQL | localhost:5432 |
 
 Les migrations Alembic sont appliquées automatiquement au démarrage de l'API.
@@ -102,7 +103,33 @@ frontend/src/
 
 **Pour M1 et M2** : créez votre page dans `src/pages/`, puis remplacez le `Placeholder` correspondant dans `src/App.jsx`, au même chemin (`/overview`, `/market`, `/data`, `/forecasts`, `/models`). Réutilisez `endpoints` et les composants communs.
 
-## 7. Limites
+## 7. Kubernetes (kind)
+
+Manifestes dans `k8s/` : PostgreSQL (Secret, PVC), API (2 réplicas, sondes startup / readiness / liveness sur `/api/health`, HPA 2 → 5 réplicas à 70 % CPU) et interface Nginx.
+Procédure complète et commandes de démonstration : [k8s/README.md](../k8s/README.md).
+
+```bash
+kind create cluster --name marocconnect --config k8s/kind-config.yaml
+docker build -t marocconnect-backend:latest -f backend/Dockerfile .
+docker build -t marocconnect-frontend:latest frontend
+kind load docker-image marocconnect-backend:latest marocconnect-frontend:latest --name marocconnect
+kubectl apply -f k8s/namespace.yaml && kubectl apply -f k8s/postgres.yaml -f k8s/backend.yaml -f k8s/frontend.yaml
+```
+
+## 8. Intégration continue (GitHub Actions)
+
+`.github/workflows/ci.yml` s'exécute à chaque push et pull request :
+
+| Job | Contenu |
+|---|---|
+| `tests` | Pytest : API, monitoring et modules données M1 (les tests qui exigent les données DVC sont ignorés en CI) |
+| `frontend` | `npm ci` + `npm run build` |
+| `kubernetes` | Validation des manifestes `k8s/` avec kubeconform |
+| `docker` | Build des images backend et frontend (sans publication) |
+
+Les dépendances de l'image backend sont figées dans `backend/constraints-docker.txt` (résolution rapide et reproductible).
+
+## 9. Limites
 
 - Sur une machine sans `dvc pull` ni registre MLflow restauré, l'API fonctionne sur les rapports versionnés (source `report`). L'historique de Q est alors partiel (2014Q4 → 2026Q3, issu des rapports M2) : le champ `complete` vaut `false`.
 - `POST /api/pipeline/run` exige Prefect et les dépendances de M1/M2 (incluses dans l'image Docker).

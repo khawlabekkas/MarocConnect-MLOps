@@ -12,9 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl \
 WORKDIR /app
 
 COPY backend/requirements.txt backend/requirements.txt
+COPY backend/constraints-docker.txt backend/constraints-docker.txt
 COPY delivery/requirements_models.txt delivery/requirements_models.txt
 # API + dépendances de chargement des modèles M2 + orchestration (Prefect, DVC) de M1.
-RUN pip install -r backend/requirements.txt -r delivery/requirements_models.txt "prefect==3.9.8" "dvc>=3.0"
+# -c : versions figées (constraints-docker.txt) pour un build rapide et reproductible.
+RUN pip install -c backend/constraints-docker.txt \
+    -r backend/requirements.txt -r delivery/requirements_models.txt "prefect==3.9.8" "dvc>=3.0"
 
 COPY src src
 COPY backend backend
