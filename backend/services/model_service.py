@@ -327,3 +327,34 @@ def model_comparison() -> dict:
     out["policy"] = active_manifest().get("promotion_policy", {})
     out["latest_decision"] = active_manifest().get("latest_decision", {})
     return out
+
+
+# ----------------------------------------------------------------------------- pages M2
+def _csv_records(name: str) -> list[dict]:
+    path = ML_REPORTS_DIR / name
+    if not path.exists():
+        return []
+    df = pd.read_csv(path)
+    return df.astype(object).where(df.notna(), None).to_dict("records")
+
+
+def model_details() -> dict:
+    """Rapports de M2 pour les pages Prévisions et Comparaison des modèles."""
+    return {
+        "future_predictions": _csv_records("future_predictions.csv"),
+        "test_predictions": _csv_records("test_predictions.csv"),
+        "validation_by_horizon": _csv_records("selected_metrics_by_horizon.csv"),
+        "test_by_horizon": _csv_records("test_metrics_by_horizon.csv"),
+        "optimization": _csv_records("optimization_comparison.csv"),
+    }
+
+
+def model_xai() -> dict:
+    """Explications SHAP / LIME et Model Card du champion (M2)."""
+    card_path = ML_REPORTS_DIR / "xai" / "model_card.json"
+    return {
+        "model_card": json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else {},
+        "shap_global": _csv_records("xai/shap_global_importance.csv"),
+        "shap_local": _csv_records("xai/shap_local_explanation.csv"),
+        "shap_lime": _csv_records("xai/shap_lime_comparison.csv"),
+    }

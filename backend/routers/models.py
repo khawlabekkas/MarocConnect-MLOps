@@ -27,6 +27,16 @@ def comparison():
     return model_service.model_comparison()
 
 
+@router.get("/details", summary="Prévisions des 6 modèles, backtest et métriques par horizon (M2)")
+def details():
+    return model_service.model_details()
+
+
+@router.get("/xai", summary="Explications SHAP / LIME et Model Card du champion (M2)")
+def xai():
+    return model_service.model_xai()
+
+
 @router.post("/{version_id}/activate", response_model=ModelVersionOut, summary="Servir une version donnée")
 def activate(version_id: int, db: Session = Depends(get_db)):
     try:
