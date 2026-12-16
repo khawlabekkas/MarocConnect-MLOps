@@ -12,7 +12,7 @@ def test_all_series_renamed(raw):
         assert name in raw.columns
 
 
-def test_legend_codes_A_to_R():
+def test_legend_codes_A_to_R(raw):  # `raw` : ignoré si les données DVC sont absentes
     legend = read_legend()
     assert list(legend["code"]) == list("ABCDEFGHIJKLMNOPQR")
     assert legend.loc[legend.code == "K", "unit_source"].item() == "unités"
