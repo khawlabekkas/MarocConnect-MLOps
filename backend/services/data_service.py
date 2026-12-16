@@ -76,6 +76,39 @@ def get_history() -> dict:
     return {"source": "report", "complete": False, "points": points}
 
 
+MARKET_COLUMNS = [
+    "total_internet", "internet_iam", "internet_orange", "internet_inwi",
+    "adsl_total", "mobile_total", "ftth_total",
+]
+
+
+def get_market() -> dict:
+    """Indicateurs de marché trimestriels (fonctions M1 : src.data.kpi).
+
+    Nécessite le dataset propre (dvc pull / dvc repro) : les rapports M2 ne contiennent
+    pas le détail par opérateur et par technologie.
+    """
+    df = load_clean_dataset()
+    if df is None:
+        raise DataUnavailable(
+            "Dataset propre absent (data/processed/internet_clean.csv) : lancez `dvc pull` ou `dvc repro`."
+        )
+    from src.data.kpi import market_table
+
+    table = market_table(df)
+    for col in MARKET_COLUMNS:
+        table[col] = pd.to_numeric(df[col], errors="coerce").astype(float).values
+    table["quarter"] = df["quarter"].values
+
+    recent = table[table["period"] >= "2016Q1"]
+    seasonality = [
+        {"quarter": int(q), "mean_qoq_pct": round(float(g.mean()), 2), "median_qoq_pct": round(float(g.median()), 2)}
+        for q, g in recent.groupby("quarter")["qoq_growth_pct"]
+    ]
+    rows = table.astype(object).where(table.notna(), None).to_dict(orient="records")
+    return {"source": "dataset", "rows": rows, "seasonality": seasonality}
+
+
 def validate_upload(content: bytes, filename: str, save: bool = False) -> dict:
     """Valide un fichier ANRT avec les fonctions de M1 ; le sauvegarde dans data/raw si demandé.
 

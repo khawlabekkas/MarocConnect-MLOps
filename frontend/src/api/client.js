@@ -20,6 +20,7 @@ export const endpoints = {
   kpis: () => api.get("/data/kpis"),
   history: () => api.get("/data/history"),
   validation: () => api.get("/data/validation"),
+  market: () => api.get("/data/market"),
   upload: (file, save = false) => {
     const form = new FormData();
     form.append("file", file);
@@ -30,6 +31,8 @@ export const endpoints = {
   models: () => api.get("/models"),
   activeModel: () => api.get("/models/active"),
   comparison: () => api.get("/models/comparison"),
+  modelDetails: () => api.get("/models/details"),
+  modelXai: () => api.get("/models/xai"),
   activateModel: (id) => api.post(`/models/${id}/activate`),
   rollback: () => api.post("/models/rollback"),
   pipelineStatus: () => api.get("/pipeline/status"),

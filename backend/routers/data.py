@@ -25,6 +25,14 @@ def history():
         raise HTTPException(503, str(exc)) from exc
 
 
+@router.get("/market", summary="Indicateurs de marché trimestriels : croissance, parts, HHI (M1)")
+def market():
+    try:
+        return data_service.get_market()
+    except data_service.DataUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
 @router.get("/validation", summary="Rapport de validation du dataset (13 contrôles M1)")
 def validation():
     try:

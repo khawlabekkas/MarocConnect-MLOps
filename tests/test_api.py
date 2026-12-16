@@ -141,3 +141,52 @@ def test_model_comparison(client):
     c = client.get("/api/models/comparison").json()
     assert c["validation"] and c["test"]
     assert c["policy"]["selection_metric"] == "MAPE"
+
+
+# --- Membre 1 : route /api/data/market (page Analyse du marché) ---
+from backend.config import CLEAN_DATA_PATH  # noqa: E402
+from backend.services import data_service  # noqa: E402
+
+
+@pytest.mark.skipif(not CLEAN_DATA_PATH.exists(), reason="dataset DVC absent (dvc pull)")
+def test_market_contract(client):
+    r = client.get("/api/data/market")
+    assert r.status_code == 200
+    body = r.json()
+    rows = body["rows"]
+    assert len(rows) == 83 and rows[0]["period"] == "2006Q1" and rows[-1]["period"] == "2026Q3"
+    last = rows[-1]
+    for key in ("total_internet", "internet_inwi", "adsl_total", "ftth_total", "yoy_growth_pct", "hhi_operators"):
+        assert last[key] is not None
+    assert rows[0]["qoq_growth_pct"] is None  # pas de trimestre précédent
+    assert [s["quarter"] for s in body["seasonality"]] == [1, 2, 3, 4]
+
+
+def test_market_without_dataset_returns_503(client, monkeypatch):
+    monkeypatch.setattr(data_service, "load_clean_dataset", lambda: None)
+    r = client.get("/api/data/market")
+    assert r.status_code == 503
+    assert "dvc" in r.json()["detail"]
+
+
+@pytest.mark.skipif(not CLEAN_DATA_PATH.exists(), reason="dataset DVC absent (dvc pull)")
+def test_history_complete_with_dataset(client):
+    h = client.get("/api/data/history").json()
+    assert h["source"] == "dataset" and h["complete"] is True
+    assert len(h["points"]) == 83
+
+
+# --- Pages M2 : routes /api/models/details et /api/models/xai ---
+def test_model_details(client):
+    body = client.get("/api/models/details").json()
+    families = {r["model"] for r in body["future_predictions"]}
+    assert {"Ridge", "Holt_Winters", "XGBoost"} <= families
+    assert {r["horizon"] for r in body["validation_by_horizon"]} == {1, 2, 3, 4}
+    assert all(r["actual"] is not None for r in body["test_predictions"])
+
+
+def test_model_xai(client):
+    body = client.get("/api/models/xai").json()
+    assert body["model_card"]["model_details"]["name"] == "Ridge_Optimized"
+    assert body["shap_global"][0]["feature"] == "lag_1"
+    assert len(body["shap_local"]) == 12
